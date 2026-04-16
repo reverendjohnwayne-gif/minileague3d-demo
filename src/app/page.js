@@ -92,43 +92,19 @@ export default function Home() {
               Upload a photo, and our bleeding-edge AI builds a perfect miniature replica.
             </p>
 
-            <div style={{ maxWidth: '420px', margin: '0 auto', background: 'var(--c-surface)', padding: '30px', borderRadius: 'var(--r-xl)', border: '1px solid var(--c-border)' }}>
-              {!signedUp ? (
-                <>
-                  <h3 style={{ marginBottom: '20px', fontSize: '1.2rem', fontFamily: 'var(--font-display)' }}>Join the waitlist</h3>
-                  <form onSubmit={handleEmailSubmit}>
-                    <div className="form-group">
-                      <input 
-                        type="email" 
-                        placeholder="Enter your email address" 
-                        className="input" 
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                      />
-                    </div>
-                    <button type="submit" className="btn btn-gold" style={{width: '100%'}} disabled={isSubmitting}>
-                      {isSubmitting ? <Loader2 className="animate-float" size={18} style={{animation: 'spin 1s linear infinite'}} /> : "Get Early Access"}
-                    </button>
-                  </form>
-                  <p style={{ fontSize: '0.8rem', color: 'var(--c-muted)', marginTop: '16px' }}>
-                    <ShieldCheck size={14} style={{verticalAlign: 'middle', marginRight:'4px'}} /> No spam. We only email you when we launch.
-                  </p>
-                </>
-              ) : (
-                <div className="animate-fadeUp">
-                  <div style={{ width: '60px', height: '60px', background: 'rgba(26,115,232,0.1)', color: 'var(--c-blue)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px auto' }}>
-                    <CheckCircle2 size={32} />
-                  </div>
-                  <h3 style={{ marginBottom: '10px', fontSize: '1.2rem' }}>You're on the list!</h3>
-                  <p style={{ color: 'var(--c-muted)', fontSize: '0.9rem', marginBottom: '24px' }}>
-                    Want to see how it works? Try our AI preview tool right now using any photo.
-                  </p>
-                  <button onClick={handleTryItNow} className="btn btn-blue glow-blue" style={{width: '100%'}}>
-                    Try It Now <ArrowRight size={18} />
-                  </button>
+            <div style={{ maxWidth: '460px', margin: '0 auto', background: 'var(--c-surface)', padding: '40px', borderRadius: 'var(--r-xl)', border: '1px solid var(--c-border)' }}>
+                <h3 style={{ marginBottom: '16px', fontSize: '1.4rem', fontFamily: 'var(--font-display)' }}>Download the App</h3>
+                <p style={{ color: 'var(--c-muted)', fontSize: '0.95rem', marginBottom: '24px' }}>
+                  The MiniLeague 3D experience is available exclusively on iOS and Android. Our advanced AI scans and generates your models directly on your device.
+                </p>
+                <div style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
+                   <a href="#" className="btn-store" onClick={(e) => { e.preventDefault(); alert('Redirecting to iOS App Store...'); }}>
+                      <Image src="/assets/appstore.svg" alt="Download on the App Store" width={140} height={42} />
+                   </a>
+                   <a href="#" className="btn-store" onClick={(e) => { e.preventDefault(); alert('Redirecting to Google Play Store...'); }}>
+                      <Image src="/assets/playstore.svg" alt="Get it on Google Play" width={140} height={42} />
+                   </a>
                 </div>
-              )}
             </div>
             
             {/* Fake demo image strip below */}
